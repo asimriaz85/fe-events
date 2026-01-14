@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  jazz-store:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jazz-store-app
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - jazz-store-network
+
+networks:
+  jazz-store-network:
+    driver: bridge
