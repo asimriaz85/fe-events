@@ -18,7 +18,7 @@ const getApiUrl = () => {
   return '/api'
 }
 
-const logEventToBackend = async (eventName, customerId, partnerId = 1) => {
+const logEventToBackend = async (eventName, customerId, partnerId = 2) => {
   try {
     const response = await fetch(`${getApiUrl()}/log`, {
       method: 'POST',
